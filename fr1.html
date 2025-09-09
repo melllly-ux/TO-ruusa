@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animated Envelope with Letter</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: #fde2e2;
+      font-family: Arial, sans-serif;
+    }
+
+    .envelope-container {
+      position: relative;
+      width: 500px;
+      height: 350px;
+    }
+
+    .envelope {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    /* Top flap */
+    .top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 250px solid transparent;
+      border-right: 250px solid transparent;
+      border-bottom: 175px solid #f4a6b9;
+      transition: transform 1s;
+      z-index: 2;
+    }
+
+    /* Bottom flap */
+    .bottom {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 250px solid transparent;
+      border-right: 250px solid transparent;
+      border-top: 175px solid #d62828;
+      transition: transform 1s;
+      z-index: 2;
+    }
+
+    /* Blue letter */
+    .letter {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 450px;
+      height: 250px;
+      background-color: #4dabf7;
+      border-radius: 8px;
+      text-align: left;
+      padding: 20px;
+      font-size: 16px;
+      color: #fff;
+      line-height: 1.5;
+      opacity: 0;
+      transition: opacity 1s;
+      z-index: 1;
+      overflow-y: auto;
+    }
+
+    .letter p.intro {
+      font-weight: bold;
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
+
+    /* Open button */
+    .open-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 3;
+      padding: 12px 30px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #fff;
+      background-color: #f48fb1;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+      transition: transform 0.2s, background-color 0.2s;
+    }
+
+    .open-btn:hover {
+      transform: translate(-50%, -50%) scale(1.05);
+      background-color: #f06292;
+    }
+
+    /* Animation classes */
+    .open .top {
+      transform: translateY(-200px);
+    }
+
+    .open .bottom {
+      transform: translateY(200px);
+    }
+
+    .open .letter {
+      opacity: 1;
+    }
+
+    .open .open-btn {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="envelope-container">
+    <div class="envelope" id="envelope">
+      <div class="top"></div>
+      <div class="bottom"></div>
+      <div class="letter">
+        <p class="intro">Hi Ruusa,</p>
+        <p>Well, I’m really sorry for acting a bit rude. Hopefully, you’ll forgive me.</p>
+        <p>I’m just writing this because… why not. I wasn’t planning on making something like this. Whatever I was planning to do was much more complex than this, but I chose to make a simpler version because, in my head, I was thinking: <em>“She probably doesn’t even care that I did this, even though it took me 30+ hours.”</em></p>
+        <p>I feel like sometimes you force yourself to say things that make everything look good, but the way you act says otherwise. For example, when you agreed to come talk to me and told me I shouldn’t come to you—you never came, and you made it look like I thought I wasn’t allowed to talk to you. That was a very smart way to cut someone off; it felt like I just made it easier for you.</p>
+        <p>There are so many times I made time for you, and you always proved to me that I was wasting my time. Personally, whenever I talk to you, it means something to me. If it didn’t, I would’ve never come to talk to you after you cut me off.</p>
+        <p>Sometimes I even think you made up being nervous when talking to me just to avoid me. All I’m saying is, please be real with me. If you don’t want to talk, just tell me. If you do, then at least make it feel genuine. 😭</p>
+      </div>
+      <button class="open-btn" id="openBtn">Open</button>
+    </div>
+  </div>
+
+  <!-- Music -->
+  <audio id="bgMusic" src="type shit.mp3" loop></audio>
+
+  <script>
+    const openBtn = document.getElementById('openBtn');
+    const envelope = document.getElementById('envelope');
+    const bgMusic = document.getElementById('bgMusic');
+
+    // Try to play music when page loads
+    window.addEventListener('load', () => {
+      bgMusic.play().catch(() => {
+        console.log("Autoplay blocked, music will play on button click.");
+      });
+    });
+
+    // Open envelope animation + play music
+    openBtn.addEventListener('click', () => {
+      envelope.classList.add('open');
+      bgMusic.play();
+    });
+  </script>
+</body>
+</html>
